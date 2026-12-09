@@ -32,10 +32,10 @@ export default async function Home() {
   return (
     <main>
       <header className="topbar">
-        <a className="brand" href="/" aria-label="IA Ofertas inicio">
+        <Link className="brand" href="/" aria-label="IA Ofertas inicio">
           <span className="brand-mark"><Tag size={23} strokeWidth={2.8}/></span>
           <span>IA <b>OFERTAS</b><small>CHILE</small></span>
-        </a>
+        </Link>
         <nav className="top-links">
           <a href="#publicaciones">Últimas ofertas</a>
           <a href="#categorias">Categorías</a>
@@ -111,7 +111,7 @@ export default async function Home() {
       </section>
 
       <footer className="footer">
-        <a className="brand footer-brand" href="/"><span className="brand-mark"><Tag size={20}/></span><span>IA <b>OFERTAS</b><small>CHILE</small></span></a>
+        <Link className="brand footer-brand" href="/"><span className="brand-mark"><Tag size={20}/></span><span>IA <b>OFERTAS</b><small>CHILE</small></span></link>
         <p>Ofertas compartidas por IA Ofertas. Verifica siempre las condiciones y vigencia en el comercio antes de comprar.</p>
         <span>© {new Date().getFullYear()} IA Ofertas Chile</span>
       </footer>

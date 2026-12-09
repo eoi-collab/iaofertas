@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { Music2, Tag, ExternalLink, Clock3, Sparkles } from "lucide-react";
 import { supabase } from "@/lib/supabase";
@@ -95,3 +94,59 @@ export default async function Home() {
           <div className="post-grid">
             {posts.map((post) => (
               <article className="post-card" key={post.video_id}>
+                <a className="cover-wrap" href={post.share_url} target="_blank" rel="noreferrer">
+                  {post.cover_image_url ? (
+                    <img src={post.cover_image_url} alt={post.title || "Publicación de IA Ofertas"} loading="lazy" />
+                  ) : (
+                    <div className="cover-placeholder"><Tag size={34} /><span>IA OFERTAS</span></div>
+                  )}
+                  <span className="cover-play"><Music2 size={18} /></span>
+                </a>
+                <div className="post-content">
+                  <div className="post-meta">
+                    <span>{post.category || "Ofertas"}</span>
+                    <span><Clock3 size={13} />{formatDate(post.published_at)}</span>
+                  </div>
+                  <h3>{post.title || "Nueva publicación de IA Ofertas"}</h3>
+                  <p>{post.description || "Revisa esta publicación y descubre todos los detalles de la promoción."}</p>
+                  <a className="post-button" href={post.share_url} target="_blank" rel="noreferrer">
+                    Ver publicación <ExternalLink size={15} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="empty-state">
+            <div className="empty-icon"><Music2 size={28} /></div>
+            <h3>Pronto verás aquí las publicaciones de IA Ofertas</h3>
+            <p>Estamos preparando la conexión con TikTok. Cuando se active la sincronización, tus publicaciones aparecerán automáticamente en este espacio.</p>
+            <a className="primary-btn" href="https://www.tiktok.com/@iaofertaschile" target="_blank" rel="noreferrer">
+              Visitar TikTok <ExternalLink size={16} />
+            </a>
+          </div>
+        )}
+      </section>
+
+      <section className="follow-banner">
+        <div>
+          <span className="eyebrow">NO TE PIERDAS NINGUNA OFERTA</span>
+          <h2>¡Síguenos y ahorra con nosotros!</h2>
+          <p>Publicamos oportunidades y descuentos para aprovechar en Chile.</p>
+        </div>
+        <a className="follow-button" href="https://www.tiktok.com/@iaofertaschile" target="_blank" rel="noreferrer">
+          <Music2 size={18} /> Seguir en TikTok
+        </a>
+      </section>
+
+      <footer className="footer">
+        <Link className="brand footer-brand" href="/">
+          <span className="brand-mark"><Tag size={20} /></span>
+          <span>IA <b>OFERTAS</b><small>CHILE</small></span>
+        </Link>
+        <p>Ofertas compartidas por IA Ofertas. Verifica siempre las condiciones y vigencia en el comercio antes de comprar.</p>
+        <span>© {new Date().getFullYear()} IA Ofertas Chile</span>
+      </footer>
+    </main>
+  );
+}

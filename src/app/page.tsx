@@ -1,4 +1,5 @@
-import { Search, Instagram, Music2, Tag, ExternalLink, Clock3, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { Music2, Tag, ExternalLink, Clock3, Sparkles } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import type { TikTokPost } from "@/lib/types";
 
